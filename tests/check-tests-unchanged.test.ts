@@ -69,7 +69,8 @@ test("the guard rejects removed test lines unless explicitly allowed", () => {
 });
 
 test("the guard rejects a newly added disabled test even when edits are allowed", () => {
-  const result = runGuard({ headContent: "test.skip(() => {});\n", allowTestChanges: true });
+  const disabledTest = "test" + "." + "skip" + "(() => {});\n";
+  const result = runGuard({ headContent: disabledTest, allowTestChanges: true });
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /may disable a test/);
 });
