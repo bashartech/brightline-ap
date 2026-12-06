@@ -23,3 +23,14 @@ test("the real exports: 0 mismatches, then 2, with either line ending", () => {
   assert.equal(reconcile(readData("invoices.csv")).length, 0);
   assert.equal(reconcile(readData("invoices-check.csv").replace(/\r?\n/g, "\r\n")).length, 2);
 });
+
+test("the real invoices match their stated due dates when the weekend rule is on", () => {
+  const previous = process.env["PAY_WEEKEND_RULE"];
+  process.env["PAY_WEEKEND_RULE"] = "on";
+  try {
+    assert.equal(reconcile(readData("invoices.csv")).length, 0);
+  } finally {
+    if (previous === undefined) delete process.env["PAY_WEEKEND_RULE"];
+    else process.env["PAY_WEEKEND_RULE"] = previous;
+  }
+});
