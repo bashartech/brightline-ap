@@ -17,6 +17,7 @@ Scripts the accounts payable (AP) team at Brightline Wholesale Supply runs on in
 - Every new script gets a test in `tests/`, and `npm test` must pass before you say you are done.
 - Do not install packages without asking.
 - Due dates come only from `src/due-date.ts` and `py/brightline_ap/due_date.py`.
+- Read `ARCHITECTURE.md` before any change, and never change a rule and the code it governs in one pull request.
 - Node runs the TypeScript files directly, with no build step. Use only type annotations, no `enum` or `namespace`, and import local files with the `.ts` extension.
 - Split lines on `\r?\n`. The exports may have Windows line endings.
 
