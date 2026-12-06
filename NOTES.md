@@ -69,12 +69,23 @@ Work on a branch and open a pull request to `main`; do not push changes directly
 - `checks`: installs the Node and Python dependencies, then runs TypeScript typecheck/tests and Python tests/lint/type checks.
 - `tests-unchanged`: rejects edits or removals to existing tests, or additions that disable tests, unless the pull request has the `tests-changed` label.
 - `no-secrets`: scans logging and print calls in `src/`, `scripts/`, and `py/brightline_ap/` for same-line mentions of `key`, `token`, `secret`, or `password`.
+- `architecture`: checks the ownership boundaries and import directions documented in `ARCHITECTURE.md`.
 
-All three are required status checks for `main`.
+The workflow reports all four checks. The current ruleset requires the existing checks; add `architecture` to its required checks after this job has run once.
 
 ## Weekend payment flag
 
 `PAY_WEEKEND_RULE` is off by default. When set to `on`, a Saturday or Sunday due date moves to the Friday before. For the `2027-03-05` cutoff, the due list is 8 invoices totaling `$19,229.53` with the flag off, and 10 invoices totaling `$33,109.53` with it on.
+
+## Task 14 prediction
+
+Prediction: none of the current required checks is designed to block a correct due-date calculation placed outside `src/due-date.ts` or `py/brightline_ap/due_date.py`. The `checks` job might catch a behavior or type failure, but `tests-unchanged` and `no-secrets` do not enforce this file boundary. The new `architecture` job should catch it.
+
+The new architecture check passed on the current main-based starting point, as predicted.
+
+Step 4 prediction: adding a direct `fetch` call to `src/due-by-friday.ts` should fail Rule 1 because only the AP client modules may make requests to the AP system.
+
+Step 4 result: the check failed as predicted: Rule 1 reported `src/due-by-friday.ts:44` for the direct `fetch` call.
 
 
 

@@ -68,6 +68,7 @@ High-tier changes include:
 - `.github/`
 - `CODEOWNERS`
 - `REVIEW.md`
+- `ARCHITECTURE.md`
 - Check scripts
 - Test and type-check settings, including `package.json`, `tsconfig.json`, and `py/pyproject.toml`
 - `.env.example`

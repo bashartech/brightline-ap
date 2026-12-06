@@ -1,6 +1,7 @@
 # High-tier review ownership
 /.github/ @bashartech
 /REVIEW.md @bashartech
+/ARCHITECTURE.md @bashartech
 /AGENTS.md @bashartech
 /data/ @bashartech
 /.env.example @bashartech
