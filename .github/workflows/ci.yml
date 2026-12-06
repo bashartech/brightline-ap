@@ -39,3 +39,11 @@ jobs:
           BASE_REF: origin/${{ github.event.pull_request.base.ref }}
           ALLOW_TEST_CHANGES: ${{ contains(github.event.pull_request.labels.*.name, 'tests-changed') && 'true' || 'false' }}
         run: bash scripts/check-tests-unchanged.sh "$BASE_BRANCH" "$BASE_REF"
+
+  no-secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check for secret output
+        run: bash scripts/check-no-secret-output.sh
