@@ -1,0 +1,15 @@
+# High-tier review ownership
+/.github/ @bashartech
+/REVIEW.md @bashartech
+/AGENTS.md @bashartech
+/data/ @bashartech
+/.env.example @bashartech
+/src/due-*.ts @bashartech
+/src/money.ts @bashartech
+/py/brightline_ap/due_date.py @bashartech
+/tests/ @bashartech
+/py/tests/ @bashartech
+/scripts/check-*.sh @bashartech
+/package.json @bashartech
+/tsconfig.json @bashartech
+/py/pyproject.toml @bashartech
